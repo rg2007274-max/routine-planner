@@ -1,0 +1,9 @@
+.git
+.openai
+node_modules
+tests
+README.md
+*.zip
+data
+.env
+*.sqlite*

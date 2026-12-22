@@ -1,0 +1,15 @@
+{
+  "name": "routine-planner",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Account-based personal routine and study planner with SQLite",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --check server.js && node --check dist/app.js && node --check dist/data.js && node --check dist/account.js && node --check dist/alarm-core.js && node --check dist/alarms.js && node --check dist/alarm-sw.js && node tests/smoke-test.js && node tests/alarm-test.js && node tests/alarm-integration-test.js && node tests/account-api-test.js",
+    "pretest": "node prepare.cjs",
+    "prestart": "node prepare.cjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

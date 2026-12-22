@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Routine Planner</title>
+<meta name="description" content="Create a personalized daily routine, study plan and progress tracker.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="accountGate" class="account-gate">
+  <div class="account-intro"><div class="account-brand"><span class="logo">R<span>.</span></span><div><strong>Routine Planner</strong><small>Personal study workspace</small></div></div><div class="account-intro-main"><h1>Your routine.<br>Always with you.</h1><p>Sign in to keep your study plans, tasks, notes, progress and alarm settings connected to your account.</p><div class="account-feature"><span>✓</span> Personal routines across devices</div><div class="account-feature"><span>✓</span> Daily checklists and progress</div><div class="account-feature"><span>✓</span> Timetable alarms and study roadmaps</div></div></div>
+  <div class="account-side"><main class="account-card"><div class="account-heading"><h2 id="authTitle">Welcome back</h2><p id="authSubtitle">Sign in to your personal planner.</p></div>
+    <div class="auth-tabs" aria-label="Account mode"><button type="button" id="loginMode" class="active">Sign in</button><button type="button" id="registerMode">Create account</button></div>
+    <form id="authForm"><label id="authNameField" class="field" hidden>Full name<input type="text" id="authName" autocomplete="name" maxlength="60" placeholder="Your name"></label>
+    <label class="field">Email address<input type="email" id="authEmail" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+    <label class="field">Password<div class="password-field"><input type="password" id="authPassword" autocomplete="current-password" required maxlength="128" placeholder="Enter password"><button type="button" id="togglePassword" class="compact">Show</button></div></label>
+    <p id="passwordRule" class="account-note" hidden>Use at least 12 characters. Keep your password somewhere safe.</p>
+    <div id="authStatus" role="status" aria-live="polite" class="auth-status"></div><button type="submit" id="authSubmit" class="primary-action full">Sign in</button></form>
+    <p class="account-note">Your planner is saved to your account on this server. No email verification or password recovery is configured.</p>
+  </main></div>
+</section>
+<div class="app" id="plannerApp" hidden>
+<aside class="sidebar">
+  <div class="brand"><div class="logo">R<span>.</span></div><div><strong>Roadmap</strong><small>Personal planner</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav id="nav">
+    <button class="nav-btn active" data-view="all"><span class="navicon">▦</span> Overview</button>
+    <button class="nav-btn" data-view="custom"><span class="navicon">☑</span> My tasks</button>
+    <button class="nav-btn" data-view="dsa"><span class="navicon">⌘</span> DSA practice <span class="nav-tag">Java</span></button>
+    <button class="nav-btn" data-view="mern"><span class="navicon">◇</span> MERN project</button>
+    <button class="nav-btn" data-view="ai"><span class="navicon">✳</span> Agentic AI</button>
+    <button class="nav-btn" data-view="schedule"><span class="navicon">◷</span> Daily schedule</button>
+    <button class="nav-btn" data-view="alarms"><span class="navicon">♬</span> Alarms</button>
+  </nav>
+  <button class="nav-btn" id="settingsNav"><span class="navicon">⚙</span> Customize routine</button>
+  <div class="sidebar-bottom">
+    <div class="side-progress"><small id="challengeLabel">YOUR CHALLENGE</small><div><strong id="sidePct">0%</strong><span id="sideDays">0/30 days</span></div><div class="track dark"><div id="sideBar"></div></div></div>
+    <button id="backupBtn" class="nav-btn"><span class="navicon">⇩</span> Export progress</button>
+    <button id="restoreBtn" class="nav-btn"><span class="navicon">⇧</span> Import backup</button>
+    <input type="file" id="restoreFile" accept="application/json" hidden>
+    <button class="profile profile-button" id="profileButton"><span class="avatar" id="avatar">U</span><div><strong id="profileName">Your profile</strong><small>Manage profiles</small></div><span class="profile-chevron">⌄</span></button>
+  </div>
+</aside>
+<main>
+  <header class="topbar"><div class="breadcrumb">Study planner <span>/</span> <strong id="pageTitle">Overview</strong></div><div class="top-actions"><span class="save" id="saveState" role="status" aria-live="polite"><i></i> Saved to account</span><button class="secondary small" id="syncRetry" hidden>Retry save</button><button class="secondary small" id="profileTop">Profile</button><button class="secondary small" id="settingsTop">Customize</button><button class="secondary small" id="todayBtn">Today</button><button class="secondary small" id="accountSignOut">Sign out</button></div></header>
+  <div class="content">
+  <section class="hero">
+    <div><div class="eyebrow" id="heroDate"></div><h1 id="welcomeTitle">Your daily routine</h1><p id="welcomeSubtitle">Plan your day. Track your progress.</p></div>
+    <div class="hero-day"><span>YOUR ROADMAP</span><strong id="heroDay">Day 01<span> / 30</span></strong><div class="track hero-track"><div id="heroBar"></div></div></div>
+  </section>
+  <section class="stats" id="stats"></section>
+  <div class="workspace">
+    <div class="primary">
+      <section class="day-control"><div><h2 id="dayHeading">Day 1 plan</h2><p id="daySub">Basic Java & loops</p></div><div class="day-actions"><button class="iconbtn" id="prevBtn" aria-label="Previous day">‹</button><select id="daySelect" aria-label="Choose study day"></select><button class="iconbtn" id="nextBtn" aria-label="Next day">›</button><button class="primary-action small" id="addTaskBtn">+ Add task</button></div></section>
+      <div class="day-progress"><div><strong id="dayCount"></strong><span id="dayPercent"></span></div><div class="track"><div id="dayBar"></div></div></div>
+      <div class="stack" id="taskPanels"></div>
+    </div>
+    <aside class="right-column">
+      <section class="panel calendar"><div class="panel-heading"><h3 id="calendarTitle">Your roadmap</h3><span class="subtle">Select a day</span></div><div class="calendar-grid" id="calendar"></div><div class="legend"><span><b class="legend-dot complete"></b> Done</span><span><b class="legend-dot partial"></b> In progress</span><span><b class="legend-dot selected"></b> Selected</span></div><label class="start-date">Start date <input id="startDate" type="date" ></label></section>
+      <section class="panel notes"><div class="panel-heading"><h3>Daily notes</h3><span class="subtle">Auto-saved</span></div><textarea id="note" placeholder="What worked today? What needs improvement?"></textarea><div class="note-meta" id="noteMeta">Notes for Day 1</div></section>
+      <section class="panel focus" id="milestonePanel"><div class="panel-heading"><h3>Milestones</h3></div><div id="milestones"></div></section>
+    </aside>
+  </div>
+  <div class="mobile-backup"><button class="secondary" id="mobileExport">Export progress</button><button class="secondary" id="mobileImport">Import backup</button></div><footer>Your profiles and progress are saved to your account on this server. Sign in on another device to reopen your routine.</footer>
+  </div>
+</main>
+</div>
+<dialog id="profileDialog" class="modal"><div class="modal-head"><div><h2>Your profiles</h2><p>Switch between separate routines in your account.</p></div><button class="close-btn" data-close aria-label="Close dialog">×</button></div><div id="profileList"></div><button class="primary-action full" id="newProfileBtn">+ Create a profile</button><p class="dialog-note">Profiles are saved inside your signed-in account. Sign out before another person uses this device.</p></dialog>
+<dialog id="setupDialog" class="modal"><form id="setupForm"><div class="modal-head"><div><h2 id="setupTitle">Create your routine</h2><p id="setupSubtitle">Set up a plan that fits your day.</p></div><button class="close-btn" data-close type="button" aria-label="Close dialog">×</button></div>
+  <label class="field">Your name<input required id="setupName" maxlength="60" placeholder="e.g. Ananya"></label><label class="field">Your goal<input id="setupGoal" maxlength="120" placeholder="e.g. Prepare for placements or build healthy habits"></label>
+  <div class="form-grid"><label class="field">Start date<input required type="date" id="setupStart"></label><label class="field">Plan duration (days)<input required type="number" min="1" max="90" id="setupDuration" value="30"></label></div>
+  <fieldset id="templateChooser"><legend>Choose a starting point</legend><label class="template-option"><input type="radio" name="template" value="blank" checked><span><strong>Blank routine</strong><small>Build your own tasks and timetable.</small></span></label><label class="template-option"><input type="radio" name="template" value="study"><span><strong>Placement prep roadmap</strong><small>30 days of Java DSA, Agentic AI and 7-day MERN project.</small></span></label></fieldset>
+  <fieldset id="trackChooser" hidden><legend>Include study tracks</legend><div class="track-options"><label><input type="checkbox" id="trackDsa" checked> Java DSA</label><label><input type="checkbox" id="trackMern" checked> MERN</label><label><input type="checkbox" id="trackAi" checked> Agentic AI</label><label><input type="checkbox" id="trackPlacement" checked> Placement</label></div><small>Turn tracks on or off anytime. Your previous progress is retained.</small></fieldset>
+  <button type="submit" class="primary-action full" id="setupSubmit">Create routine</button><button type="button" class="secondary full" id="importSetup">Import a previous backup</button><p class="dialog-note" id="setupStorageNote">Your routine will be saved to your signed-in account.</p></form></dialog>
+<dialog id="taskDialog" class="modal"><form id="taskForm"><div class="modal-head"><div><h2 id="taskDialogTitle">Add a task</h2><p id="taskDialogSubtitle">Make this routine your own.</p></div><button class="close-btn" data-close type="button" aria-label="Close dialog">×</button></div>
+<label class="field">Task name<input id="taskName" required maxlength="120" placeholder="e.g. Read 10 pages"></label><label class="field">Details (optional)<textarea id="taskDescription" rows="3" maxlength="500" placeholder="What do you want to accomplish?"></textarea></label>
+<label class="field">Category<input id="taskCategory" maxlength="35" placeholder="e.g. Study, Work, Fitness"></label><label class="field">When<select id="taskRepeat"><option value="day">Selected day only</option><option value="daily">Every day</option><option value="weekdays">Weekdays (Mon–Fri)</option><option value="weekends">Weekends (Sat–Sun)</option></select></label>
+<div class="dialog-actions"><button type="button" class="secondary" data-close>Cancel</button><button type="submit" class="primary-action">Save task</button></div></form></dialog>
+<dialog id="scheduleDialog" class="modal schedule-modal"><div class="modal-head"><div><h2>Edit timetable</h2><p>Set your own time blocks, including meals and breaks.</p></div><button class="close-btn" data-close aria-label="Close dialog">×</button></div><form id="scheduleForm"><label class="field">Apply to<select id="scheduleScope"><option value="day">Selected day only</option><option value="daily">Every day by default</option></select></label><div id="scheduleRows"></div><button type="button" class="secondary full" id="addScheduleRow">+ Add time block</button><div class="dialog-actions"><button type="button" class="secondary" id="resetSchedule">Use default timetable</button><button type="submit" class="primary-action">Save timetable</button></div></form></dialog>
+<dialog id="alarmDialog" class="modal"><form id="alarmForm">
+<div class="modal-head"><div><h2>Set timetable alarm</h2><p>Choose when this block should remind you.</p></div><button type="button" class="close-btn" data-close aria-label="Close alarm settings">×</button></div>
+<div class="alarm-event"><strong id="alarmTitle"></strong><span id="alarmTime"></span></div>
+<label class="alarm-enable"><input type="checkbox" id="alarmEnabled" checked><span><strong>Alarm enabled</strong><small>Ring when this time block is due.</small></span></label>
+<label class="field">Remind me<select id="alarmLead"><option value="0">At start time</option><option value="5">5 minutes before</option><option value="10">10 minutes before</option><option value="15">15 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option></select></label>
+<label class="field">Repeat<select id="alarmScope"><option value="day">Selected day only</option><option value="repeat">Every day with this same time block</option></select></label>
+<p class="dialog-note">Alarms use your device's local time. Keep the planner open and enable sound. Closed pages cannot ring.</p>
+<div class="dialog-actions"><button type="button" class="secondary" data-close>Cancel</button><button type="submit" class="primary-action">Save alarm</button></div>
+</form></dialog>
+<section id="alarmAlert" class="alarm-alert" role="alertdialog" aria-labelledby="ringTitle" aria-describedby="ringDetails" hidden>
+<div class="alarm-alert-head"><span class="ring-icon">♬</span><div><small>TIMETABLE ALARM</small><h2 id="ringTitle"></h2><p id="ringDetails"></p></div><button class="close-btn" id="alarmAlertClose" type="button" aria-label="Close alarm">×</button></div>
+<div class="alarm-alert-actions"><button class="secondary" id="snoozeAlarm" type="button">Snooze 5 min</button><button class="primary-action" id="dismissAlarm" type="button">Dismiss</button></div>
+</section>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="alarm-core.js"></script>
+<script src="alarms.js"></script>
+<script src="account.js"></script>
+</body>
+</html>

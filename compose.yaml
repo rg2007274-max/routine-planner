@@ -1,0 +1,14 @@
+services:
+  routine-planner:
+    build: .
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-8080}:8080"
+    environment:
+      PUBLIC_ORIGIN: "${PUBLIC_ORIGIN:-http://localhost:8080}"
+      DATA_DIR: /data
+      NODE_ENV: production
+    volumes:
+      - routine-data:/data
+    restart: unless-stopped
+volumes:
+  routine-data:
